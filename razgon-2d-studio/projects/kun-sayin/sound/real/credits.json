@@ -603,5 +603,49 @@
   "query": "body fall floor thud",
   "license": "CC0 1.0",
   "page": "https://freesound.org/people/Breviceps/sounds/447922/"
+ },
+ "footsteps_echo": {
+  "id": 32939,
+  "user": "moxobna",
+  "mp3": "https://cdn.freesound.org/previews/32/32939_43834-hq.mp3",
+  "title": "running.wav",
+  "dur": 7.96533,
+  "downloads": 14250,
+  "query": "footsteps hall",
+  "license": "CC0 1.0",
+  "page": "https://freesound.org/people/moxobna/sounds/32939/"
+ },
+ "birds_city": {
+  "id": 543827,
+  "user": "Profispiesser",
+  "mp3": "https://cdn.freesound.org/previews/543/543827_6667441-hq.mp3",
+  "title": "FXSaSc Sparrows Close Chirp Exterior Birds.wav",
+  "dur": 37.2083,
+  "downloads": 696,
+  "query": "sparrows",
+  "license": "CC0 1.0",
+  "page": "https://freesound.org/people/Profispiesser/sounds/543827/"
+ },
+ "cloth_whoosh": {
+  "id": 742905,
+  "user": "Sadiquecat",
+  "mp3": "https://cdn.freesound.org/previews/742/742905_5287430-hq.mp3",
+  "title": "Woosh - Plastic perforated steak spatula 6",
+  "dur": 1.05914,
+  "downloads": 408,
+  "query": "cloth fabric whoosh",
+  "license": "CC0 1.0",
+  "page": "https://freesound.org/people/Sadiquecat/sounds/742905/"
+ },
+ "string_stretch": {
+  "id": 473583,
+  "user": "Nox_Sound",
+  "mp3": "https://cdn.freesound.org/previews/473/473583_9250976-hq.mp3",
+  "title": "Foley_Whoosh_Rope_Mono.wav",
+  "dur": 0.428958,
+  "downloads": 3180,
+  "query": "rope",
+  "license": "CC0 1.0",
+  "page": "https://freesound.org/people/Nox_Sound/sounds/473583/"
  }
 }

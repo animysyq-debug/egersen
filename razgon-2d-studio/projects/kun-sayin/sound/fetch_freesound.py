@@ -15,7 +15,7 @@ Q = {
  'kettle_boil': ('kettle boiling whistle', 2, 20), 'sizzle': ('sizzle hot pan', 1, 8), 'can_drop': ('can drop floor', 0.2, 3), 'plate_clinks': ('plates dishes clink', 0.5, 6), 'tv_static': ('tv static noise', 1, 10), 'tv_on': ('old tv turn on', 0.3, 3),
  'keyboard_typing': ('keyboard typing', 1, 10), 'click': ('mouse click', 0.05, 1), 'finger_snap': ('finger snap', 0.1, 2), 'finger_squeak': ('finger squeak on glass', 0.3, 4), 'body_fall': ('body fall floor thud', 0.3, 4),
  'debris': ('rubble', 0.5, 8), 'ground_crack': ('concrete crack break', 0.3, 5), 'ice_crackle': ('ice cracking', 0.5, 8), 'bone_crack': ('bone crack snap', 0.1, 2), 'leaf_rustle': ('leaf rustle', 0.3, 4),
- 'cloth_whoosh': ('cloth fabric whoosh', 0.2, 2), 'pin_tap': ('pin', 0.1, 2), 'string_stretch': ('rope', 0.2, 3), 'record_scratch': ('record scratch', 0.3, 3), 'alarm_clock': ('alarm clock beeping', 1, 15),
+ 'cloth_whoosh': ('cloth fabric whoosh', 0.2, 2), 'pin_tap': ('thumbtack cork board', 0.1, 3), 'string_stretch': ('rope', 0.2, 3), 'record_scratch': ('record scratch', 0.3, 3), 'alarm_clock': ('alarm clock beeping', 1, 15),
  'clock_tick': ('clock ticking', 3, 30), 'drip': ('water drip single', 0.1, 2), 'squeak': ('mouse squeak animal', 0.1, 2), 'stone_scrape': ('stone scrape', 0.5, 5), 'electric_hum': ('electric hum buzz', 2, 20),
 }
 def search(q, lo, hi):
@@ -36,4 +36,4 @@ for name, (q, lo, hi) in Q.items():
     cred[name] = dict(best, query=q, license='CC0 1.0', page=f"https://freesound.org/people/{best['user']}/sounds/{best['id']}/")
     print('OK', name, best['id'], best['user'], best['title'][:40], best['dur'])
   except Exception as e: print('ERR', name, e)
-  json.dump(cred, open(os.path.join(OUT, 'credits.json'), 'w'), ensure_ascii=False, indent=1); time.sleep(40)
+  json.dump(cred, open(os.path.join(OUT, 'credits.json'), 'w'), ensure_ascii=False, indent=1); time.sleep(60)
