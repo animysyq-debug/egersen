@@ -1,0 +1,30 @@
+{
+ "inserts": [
+  {
+   "at": 19.2,
+   "add": 1.0,
+   "why": "06:00 drop: total silence before the fall"
+  },
+  {
+   "at": 27.3,
+   "add": 1.5,
+   "why": "title card shatter + VHS rewind 47->1"
+  },
+  {
+   "at": 152.5,
+   "add": 0.8,
+   "why": "day 7: dead silence, only the clock ticks"
+  },
+  {
+   "at": 192.2,
+   "add": 1.0,
+   "why": "hook end: riser -> DUNK -> 1 s black"
+  },
+  {
+   "at": 313.7,
+   "add": 1.0,
+   "why": "day 28: darkness before the footstep"
+  }
+ ],
+ "note": "new = old + sum(add for inserts with at <= old)"
+}
