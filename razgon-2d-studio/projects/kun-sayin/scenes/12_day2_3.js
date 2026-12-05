@@ -108,7 +108,7 @@ def('machbp', (g, t, P) => {
     for (let i = 1; i <= 14; i++) { const age = i * 0.18, ex = x - age * 360 * v / 1.0 * 0.62, r = age * 360 * 0.62; if (ex + r < -100) continue; g.globalAlpha = Math.max(0, 1 - i / 15); g.beginPath(); g.arc(ex, y, r, 0, Math.PI * 2); g.stroke(); }
     g.globalAlpha = 1; if (v > 1) { const half = Math.asin(1 / v); g.strokeStyle = PAL.bpHi; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 1400 * Math.cos(half), y - 1400 * Math.sin(half)); g.lineTo(x, y); g.lineTo(x - 1400 * Math.cos(half), y + 1400 * Math.sin(half)); g.stroke(); }
     icon(g, 'speed', x, y, 0.8, PAL.bpHi); glow(g, x, y, 90, PAL.bpHi, 0.5);
-    text(g, `${Math.round(1235 * v / 1.6 * (P.kmh ? 1 : 1))} км/сағ`, 960, 930, { size: 70, font: FONTS.mono, weight: 800, color: v > 1 ? PAL.bpHi : PAL.bpLine });
+    text(g, `${Math.round(1235 * v / 1.6 * (P.kmh ? 1 : 1))} км/сағ`, 960, 860, { size: 60, font: FONTS.mono, weight: 800, color: v > 1 ? PAL.bpHi : PAL.bpLine });
     for (const [at, str, x2, y2, col] of (P.labels || [])) K.label(g, str, x2, y2, T, { t0: at, col: col || PAL.bpLine, size: 32 });
   });
   K.halftone(g, 0.05);
