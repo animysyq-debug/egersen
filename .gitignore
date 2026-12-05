@@ -2,3 +2,4 @@ node_modules/
 **/build/
 __pycache__/
 *.pyc
+razgon-2d-studio/projects/kun-sayin/sound/*.log
