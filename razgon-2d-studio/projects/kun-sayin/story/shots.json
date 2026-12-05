@@ -2582,10 +2582,10 @@
       "x": [
        [
         73.8,
-        700
+        640
        ],
        [
-        74.6,
+        74.7,
         900
        ]
       ],
@@ -2593,30 +2593,32 @@
       "s": 1.45,
       "view": "side",
       "facing": 1,
+      "pose": {
+       "run": 0.9,
+       "k": 0.15
+      },
+      "expr": "happy",
+      "to": 74.7
+     },
+     {
+      "who": "hero",
+      "x": 900,
+      "y": 905,
+      "s": 1.45,
+      "view": "side",
+      "facing": 1,
       "pose": [
        [
-        73.8,
-        "step"
-       ],
-       [
-        74.6,
+        74.7,
         "crouch"
        ],
        [
-        75.2,
-        "lift"
+        75.1,
+        "kneelDown"
        ]
       ],
-      "expr": [
-       [
-        73.8,
-        "happy"
-       ],
-       [
-        74.8,
-        "determined"
-       ]
-      ]
+      "expr": "determined",
+      "from": 74.7
      }
     ],
     "cam": [
@@ -2733,11 +2735,11 @@
       "pose": [
        [
         76.0,
-        "lift"
+        "crouch"
        ],
        [
         76.5,
-        "liftUp"
+        "lift"
        ]
       ],
       "expr": "determined"
@@ -2824,7 +2826,7 @@
       "pose": [
        [
         77.3,
-        "liftUp"
+        "lift"
        ],
        [
         77.5,

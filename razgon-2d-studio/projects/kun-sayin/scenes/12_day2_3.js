@@ -9,7 +9,7 @@ import { SETS, drawActors } from './02_actors.js';
 
 // ---------- props ----------
 export function car(g, x, y, w, col, o = {}) { // side view, facing left; (x,y) = front-bottom of the body
-  const h = w * 0.32, tilt = o.tilt || 0; g.save(); g.translate(x + w, y); g.rotate(-tilt); g.translate(-w, 0);
+  const h = w * 0.32, tilt = o.tilt || 0; g.save(); g.translate(x + w, y); g.rotate(tilt); g.translate(-w, 0);
   g.fillStyle = alpha('#000', 0.35); g.beginPath(); g.ellipse(w / 2, 6, w * 0.55, 14, 0, 0, Math.PI * 2); g.fill();
   g.fillStyle = linGrad(g, 0, -h, 0, 0, [shade(col, 0.15), col, shade(col, -0.35)]); g.beginPath(); g.moveTo(w * 0.04, -h * 0.25); g.quadraticCurveTo(0, -h * 0.55, w * 0.12, -h * 0.6); g.lineTo(w * 0.3, -h * 0.66); g.quadraticCurveTo(w * 0.38, -h * 1.12, w * 0.52, -h * 1.15); g.lineTo(w * 0.74, -h * 1.12); g.quadraticCurveTo(w * 0.86, -h * 1.0, w * 0.92, -h * 0.66); g.lineTo(w * 0.99, -h * 0.6); g.lineTo(w, -h * 0.18); g.lineTo(w * 0.96, -h * 0.08); g.lineTo(w * 0.06, -h * 0.08); g.closePath(); g.fill();
   g.fillStyle = linGrad(g, 0, -h * 1.1, 0, -h * 0.66, ['#9ab8e8', '#3a4a7a']); g.beginPath(); g.moveTo(w * 0.36, -h * 0.68); g.quadraticCurveTo(w * 0.42, -h * 1.04, w * 0.53, -h * 1.06); g.lineTo(w * 0.6, -h * 1.06); g.lineTo(w * 0.6, -h * 0.68); g.closePath(); g.fill(); g.beginPath(); g.moveTo(w * 0.63, -h * 0.68); g.lineTo(w * 0.63, -h * 1.06); g.lineTo(w * 0.73, -h * 1.04); g.quadraticCurveTo(w * 0.82, -h * 0.94, w * 0.86, -h * 0.68); g.closePath(); g.fill();
@@ -43,7 +43,7 @@ SETS.street = {
   mid(g, T, P) {
     if (P.car === false) return;
     const tear = P.tear ?? 1e9, lift = valAt(T, P.lift, 0), torn = T >= tear;
-    const tilt = torn ? Math.max(0, lift * Math.exp(-(T - tear) * 6) * Math.cos((T - tear) * 18)) * 0.12 : lift * 0.12;
+    const tilt = torn ? Math.max(0, lift * Math.exp(-(T - tear) * 6) * Math.cos((T - tear) * 18)) * 0.3 : lift * 0.3;
     car(g, P.carX ?? 1000, P.carY ?? 900, 620, P.carCol || '#3a6ad0', { tilt, bumper: !torn, dent: P.dent && T > P.dent });
     if (torn && T - tear < 0.6) { K.debris(g, T, { x: (P.carX ?? 1000) + 20, y: 860, t0: tear, n: 18, col: '#c0c0d0', speed: 600 }); glow(g, (P.carX ?? 1000) + 20, 860, 160, '#fff6c0', 0.6 * (1 - (T - tear) / 0.6)); }
   },
