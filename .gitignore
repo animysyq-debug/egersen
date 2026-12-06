@@ -3,3 +3,4 @@ node_modules/
 __pycache__/
 *.pyc
 razgon-2d-studio/projects/kun-sayin/sound/*.log
+razgon-2d-studio/projects/kun-sayin/out/*.mp4

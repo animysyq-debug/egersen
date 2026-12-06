@@ -193,7 +193,7 @@ def main():
   mix = mix - lp(mix, 25)
   raw = os.path.join(P, 'build', 'mix_raw.wav'); write_wav(raw, mix); print(f'pre-master {lufs(mix):.1f} LUFS, peak {20*np.log10(np.abs(mix).max()+1e-9):.1f} dBFS')
   out_wav = os.path.join(P, 'build', 'mix.wav')
-  subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'alimiter=limit=0.84:attack=3:release=60:level=disabled,loudnorm=I=-14:TP=-1.5:LRA=13:linear=false', '-ar', str(SR), out_wav], check=True)
+  subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'alimiter=limit=0.78:attack=3:release=60:level=disabled,loudnorm=I=-14:TP=-2.2:LRA=13:linear=false', '-ar', str(SR), out_wav], check=True)
   stems = dict(voice=voice, music=mus, amb=bed, sfx=hits * db(1.5))
   for k, v in stems.items(): write_wav(os.path.join(P, 'build', f'stem_{k}.wav'), v)
   print('wrote', out_wav)
