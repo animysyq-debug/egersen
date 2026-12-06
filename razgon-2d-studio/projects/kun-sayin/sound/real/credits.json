@@ -494,17 +494,6 @@
   "license": "CC0 1.0",
   "page": "https://freesound.org/people/Keskaowl/sounds/507730/"
  },
- "choke": {
-  "id": 235586,
-  "user": "tcrocker68",
-  "mp3": "https://cdn.freesound.org/previews/235/235586_3396115-hq.mp3",
-  "title": "Girl_Gasp_Heavy_Breathing.wav",
-  "dur": 6.60658,
-  "downloads": 9183,
-  "query": "gasping",
-  "license": "CC0 1.0",
-  "page": "https://freesound.org/people/tcrocker68/sounds/235586/"
- },
  "groan": {
   "id": 257706,
   "user": "vmgraw",
@@ -669,17 +658,6 @@
   "query": "sparrow chirp",
   "license": "CC0 1.0",
   "page": "https://freesound.org/people/Zott820/sounds/695297/"
- },
- "car_drop": {
-  "id": 556689,
-  "user": "NachtmahrTV",
-  "mp3": "https://cdn.freesound.org/previews/556/556689_5620304-hq.mp3",
-  "title": "Car Door open and close.wav",
-  "dur": 3.9859,
-  "downloads": 11412,
-  "query": "car door slam",
-  "license": "CC0 1.0",
-  "page": "https://freesound.org/people/NachtmahrTV/sounds/556689/"
  },
  "car_crash": {
   "id": 237375,
