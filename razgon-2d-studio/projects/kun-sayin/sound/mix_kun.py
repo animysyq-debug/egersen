@@ -155,7 +155,7 @@ def main():
     L = secs(en - st); off = secs(np.random.default_rng(int(st)).uniform(0, max(0.01, len(x) / SR - 1)))
     loop = np.concatenate([x[off:]] + [x] * int(np.ceil(L / len(x)) + 1))[:L].copy(); f = min(secs(0.5), L // 3)
     loop[:f] *= np.linspace(0, 1, f)[:, None]; loop[-f:] *= np.linspace(1, 0, f)[:, None]; place(bed, loop, secs(st), db(g))
-  bed *= db(-6 * env)[:, None]
+  bed *= db(4 - 6 * env)[:, None]
   # sfx
   hits = np.zeros((n, 2), np.float32); cache = {}; miss = set()
   for c in story['sfx']:
@@ -164,14 +164,37 @@ def main():
     x = cache[nm]
     if x is None: miss.add(nm); continue
     place(hits, x, secs(c['t']), db(c.get('gain', -8) + 2))
-  hits *= db(-3 * env)[:, None]
+  # auto layer: punctuate every cut and every on-screen text / comic word / card so nothing lands silently
+  ts = np.array(sorted(c['t'] for c in story['sfx'])); auto = 0
+  def free(t, w): return not np.any(np.abs(ts - t) < w)
+  VAR = {}
+  def var(nm, k, fn):
+    if (nm, k) not in VAR: VAR[(nm, k)] = np.asarray(fn(), np.float32)
+    return VAR[(nm, k)]
+  for i, sh in enumerate(story['shots']):
+    SP = sh["params"]; tpl = SP.get('tpl'); quiet = tpl == 'black' or any(c[0] in ('silence', 'silence_tone', 'music_cut') for c in [(q['name'],) for q in story['sfx'] if abs(q['t'] - sh['start']) < 0.3])
+    if i and not quiet and free(sh['start'], 0.22):
+      k = i % 4; x = var('cut', k, lambda: proc('swish', pitch=[0.8, 1.0, 1.25, 0.9][k], seed=40 + k) + (proc('whoosh', dur=0.45, pitch=1.4, seed=50 + k) * 0.5 if k % 2 else 0))
+      place(hits, x, secs(max(0, sh['start'] - 0.08)), db(-13)); auto += 1
+    for j, o in enumerate(SP.get("ov", [])):
+      at = o.get('at', sh['start']); kk = (i + j) % 3; g = None
+      if o['k'] == 'sfx' and free(at, 0.12): x = var('sfxw', kk, lambda: proc('impact', dur=1.2, pitch=[1.1, 0.9, 1.3][kk], seed=60 + kk) + proc('pop', pitch=0.7) * 0.8 + proc('hit', pitch=1.2) * 0.7); g = -5
+      elif o['k'] == 'kt' and free(at, 0.12): x = var('kt', kk, lambda: proc('hit', pitch=[1.0, 0.85, 1.2][kk], seed=70 + kk) + proc('impact', dur=1.0, pitch=1.4, seed=75) * 0.45); g = -11
+      elif o['k'] == 'title' and free(at, 0.12): x = var('title', kk, lambda: proc('swish', pitch=1.5, seed=80 + kk) * 0.8 + proc('tick', pitch=1.3) * 0.6); g = -15
+      elif o['k'] == 'card' and free(at, 0.12): x = var('card', 0, lambda: proc('whoosh', dur=0.5, pitch=1.3) + proc('blip')); g = -9
+      elif o['k'] == 'cost' and free(at, 0.12): x = var('cost', 0, lambda: proc('counter', dur=1.0) * 0.7); g = -13
+      elif o['k'] == 'flash' and free(at, 0.12): x = var('flash', 0, lambda: proc('flash')); g = -9
+      elif o['k'] == 'glitch' and free(at, 0.12): x = var('glitch', kk, lambda: proc('glitch', seed=90 + kk)); g = -11
+      if g is not None: place(hits, x, secs(at), db(g)); auto += 1
+  print('auto accents added:', auto)
+  hits *= db(-2 * env)[:, None]
   print('cues with no sound (intentional silence):', sorted(miss))
-  mix = voice + mus + bed + hits * db(-4)
+  mix = voice + mus + bed + hits * db(1.5)
   mix = mix - lp(mix, 25)
   raw = os.path.join(P, 'build', 'mix_raw.wav'); write_wav(raw, mix); print(f'pre-master {lufs(mix):.1f} LUFS, peak {20*np.log10(np.abs(mix).max()+1e-9):.1f} dBFS')
   out_wav = os.path.join(P, 'build', 'mix.wav')
   subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'alimiter=limit=0.84:attack=3:release=60:level=disabled,loudnorm=I=-14:TP=-1.5:LRA=13:linear=false', '-ar', str(SR), out_wav], check=True)
-  stems = dict(voice=voice, music=mus, amb=bed, sfx=hits * db(-4))
+  stems = dict(voice=voice, music=mus, amb=bed, sfx=hits * db(1.5))
   for k, v in stems.items(): write_wav(os.path.join(P, 'build', f'stem_{k}.wav'), v)
   print('wrote', out_wav)
   if a.video:
