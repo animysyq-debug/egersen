@@ -140,3 +140,4 @@ export function draw(g, v = '1') {
   }
   vignette(g, 0.45);
 }
+export { t3d, glowDot, bolt, flame, flameO, fireball, plasma, shard, tornado, rock, pixels, clockRing, rays, vignette, POWER };
