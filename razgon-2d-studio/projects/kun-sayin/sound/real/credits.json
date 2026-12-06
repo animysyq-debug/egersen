@@ -647,5 +647,16 @@
   "query": "rope",
   "license": "CC0 1.0",
   "page": "https://freesound.org/people/Nox_Sound/sounds/473583/"
+ },
+ "growl": {
+  "id": 464993,
+  "user": "usamah",
+  "mp3": "https://cdn.freesound.org/previews/464/464993_3765329-hq.mp3",
+  "title": "Male Angry Growl.wav",
+  "dur": 4.17596,
+  "downloads": 3640,
+  "query": "male growl",
+  "license": "CC0 1.0",
+  "page": "https://freesound.org/people/usamah/sounds/464993/"
  }
 }
