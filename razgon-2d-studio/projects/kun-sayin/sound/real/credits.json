@@ -407,15 +407,15 @@
   "page": "https://freesound.org/people/mcmikai/sounds/532180/"
  },
  "rain_city": {
-  "id": 454856,
-  "user": "SamuelGremaud",
-  "mp3": "https://cdn.freesound.org/previews/454/454856_8031303-hq.mp3",
-  "title": "CALM STREET",
-  "dur": 35.28,
-  "downloads": 546,
-  "query": "rain city street",
+  "id": 387064,
+  "user": "Smukey9",
+  "mp3": "https://cdn.freesound.org/previews/387/387064_6988192-hq.mp3",
+  "title": "Car Rain.wav",
+  "dur": 8.322,
+  "downloads": 752,
+  "query": "rain",
   "license": "CC0 1.0",
-  "page": "https://freesound.org/people/SamuelGremaud/sounds/454856/"
+  "page": "https://freesound.org/people/Smukey9/sounds/387064/"
  },
  "car_alarm": {
   "id": 185474,
@@ -658,5 +658,38 @@
   "query": "male growl",
   "license": "CC0 1.0",
   "page": "https://freesound.org/people/usamah/sounds/464993/"
+ },
+ "birds_chirp": {
+  "id": 695297,
+  "user": "Zott820",
+  "mp3": "https://cdn.freesound.org/previews/695/695297_2558531-hq.mp3",
+  "title": "White-crowned Sparrow Chirp",
+  "dur": 2.24538,
+  "downloads": 263,
+  "query": "sparrow chirp",
+  "license": "CC0 1.0",
+  "page": "https://freesound.org/people/Zott820/sounds/695297/"
+ },
+ "car_drop": {
+  "id": 556689,
+  "user": "NachtmahrTV",
+  "mp3": "https://cdn.freesound.org/previews/556/556689_5620304-hq.mp3",
+  "title": "Car Door open and close.wav",
+  "dur": 3.9859,
+  "downloads": 11412,
+  "query": "car door slam",
+  "license": "CC0 1.0",
+  "page": "https://freesound.org/people/NachtmahrTV/sounds/556689/"
+ },
+ "car_crash": {
+  "id": 237375,
+  "user": "squareal",
+  "mp3": "https://cdn.freesound.org/previews/237/237375_1502374-hq.mp3",
+  "title": "Car Crash",
+  "dur": 4.36719,
+  "downloads": 104915,
+  "query": "car crash impact",
+  "license": "CC0 1.0",
+  "page": "https://freesound.org/people/squareal/sounds/237375/"
  }
 }
