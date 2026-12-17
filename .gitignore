@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 razgon-2d-studio/projects/kun-sayin/sound/*.log
 razgon-2d-studio/projects/kun-sayin/out/*.mp4
+subtitles/**/*.mp4
